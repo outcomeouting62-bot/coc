@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COC – Creators On Call | Apply & Book Your Content Retreat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        /* Set a default font */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFFFF; /* Pure white background */
+        }
+        /* Custom colors based on the final, approved palette */
+        .bg-primary-dark { background-color: #1D5458; }
+        .text-primary-dark { color: #1D5458; }
+        .bg-cta-red { background-color: #F45C4B; }
+        .hover-bg-cta-red-darker:hover { background-color: #E24B3A; }
+        .border-accent { border-color: #58B39B; }
+        .bg-section-light { background-color: #F7F7F9; } /* Subtle background separation */
+
+        .text-gradient {
+            background-image: linear-gradient(to right, #1D5458, #58B39B); 
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* --- SLIDESHOW STYLES (No changes here) --- */
+        #hero-slideshow {
+            position: relative;
+            width: 100%;
+            height: 100vh; /* Full viewport height */
+            overflow: hidden;
+        }
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 2s ease-in-out;
+        }
+        .slide.active {
+            opacity: 1;
+        }
+        #hero-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(0, 0, 0, 0.45);
+        }
+        #message-box {
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        /* --- 2. NEW SWIPER CAROUSEL STYLES --- */
+        .feature-swiper {
+            width: 100%;
+            padding-top: 10px;    /* Space for the "lift" effect */
+            padding-bottom: 10px; /* Space for the "lift" effect */
+        }
+        .swiper-slide {
+            display: flex;
+            height: auto; /* Let the content define the height */
+        }
+        .swiper-slide > div {
+            /* This is the card itself */
+            width: 100%;
+            height: 100%; /* Make card fill the slide */
+        }
+        /* The "lift" effect */
+        .swiper-slide > div:hover {
+            transform: scale(1.03) translateY(-6px);
+            z-index: 10;
+        }
+
+    </style>
+</head>
+<body class="min-h-screen antialiased flex flex-col">
+
+    <header class="bg-white shadow-lg sticky top-0 z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-gray-800">
+                <span class="text-primary-dark">COC</span> – Creators On Call
+            </h1>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#home" class="text-gray-600 hover:text-primary-dark transition duration-150">Home</a>
+                <a href="#features" class="text-gray-600 hover:text-primary-dark transition duration-150">Outcomes</a>
+                <a href="#itinerary" class="text-gray-600 hover:text-primary-dark transition duration-150">Itinerary</a>
+                <a href="#testimonials" class="text-gray-600 hover:text-primary-dark transition duration-150">Alumni</a>
+                <a href="#faq" class="text-gray-600 hover:text-primary-dark transition duration-150">FAQ</a>
+                <a href="#trips" class="text-gray-600 hover:text-primary-dark transition duration-150">Trips</a>
+                <a href="#apply" class="text-gray-600 hover:text-primary-dark transition duration-150 font-bold">Book Now</a>
+            </nav>
+            <a href="#apply" class="hidden md:inline-flex px-4 py-2 bg-cta-red text-white font-semibold rounded-full shadow-md hover-bg-cta-red-darker transition duration-150 transform hover:scale-105">
+                Book Now
+            </a>
+
+            <button class="md:hidden text-gray-600 hover:text-primary-dark p-2 rounded-lg transition duration-150">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+
+        <section class="relative h-screen flex items-center justify-center" id="home">
+            <div id="hero-slideshow" class="absolute inset-0">
+                </div>
+
+            <div id="hero-content" class="text-center">
+                <div class="max-w-4xl mx-auto px-4">
+                    <h2 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                        Your growth circle, <span style="color: #F45C4B;">always on call.</span>
+                    </h2>
+                    <p class="mt-6 text-xl text-gray-200 max-w-3xl mx-auto">
+                        COC – Creators On Call is an invite-only creator-business ecosystem. Starting with curated retreats, we bring creators, entrepreneurs, and brands together to collaborate, create, and grow.
+                    </p>
+                    <div class="mt-10 flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="#apply" class="px-8 py-3 text-lg bg-cta-red text-white font-semibold rounded-full shadow-lg shadow-cta-red/50 hover-bg-cta-red-darker transition duration-300 transform hover:-translate-y-0.5">
+                            Apply & Book Your Slot
+                        </a>
+                        <a href="#features" class="px-8 py-3 text-lg bg-white text-gray-700 border border-gray-200 font-semibold rounded-full hover:bg-gray-50 transition duration-300">
+                            View Ecosystem Benefits
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 bg-section-light" id="features">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <h3 class="text-base text-primary-dark font-semibold tracking-wide uppercase">Why Join The COC Ecosystem</h3>
+                    <p class="mt-2 text-3xl font-extrabold text-gray-900 sm:text-4xl">
+                        Real Opportunities, Real Growth
+                    </p>
+                </div>
+
+                <div class="mt-12 w-full overflow-x-hidden">
+                    <div class="swiper feature-swiper">
+                        <div class="swiper-wrapper">
+                            
+                            <div class="swiper-slide">
+                                <div class="p-6 h-full bg-white rounded-xl shadow-lg transition duration-300">
+                                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-primary-dark text-white">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M10 20v-2.126M10 20H8v-2.126M14 20v-2.126M14 20h2v-2.126M12 14v6m0-6H6m6 0h6m0-6H6m6 0h6m0-6H6" />
+                                        </svg>
+                                    </div>
+                                    <h4 class="mt-5 text-xl font-semibold text-gray-900">Curated Creator Collabs</h4>
+                                    <p class="mt-2 text-base text-gray-500">
+                                        Leave the retreat with at least 5 new, high-quality collaboration videos filmed and edited, ready for launch.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide">
+                                <div class="p-6 h-full bg-white rounded-xl shadow-lg transition duration-300">
+                                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-cta-red text-white">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0h-4m4 0l-4 4m-8-4L4 7m4 0h4m4 0l-4 4m0 0l-4 4m4-4V3" />
+                                        </svg>
+                                    </div>
+                                    <h4 class="mt-5 text-xl font-semibold text-gray-900">Direct Brand Sponsorships</h4>
+                                    <p class="mt-2 text-base text-gray-500">
+                                        Exclusive access to a network of brands and entrepreneurs looking for high-quality, targeted creator partnerships.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide">
+                                <div class="p-6 h-full bg-white rounded-xl shadow-lg transition duration-300">
+                                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-accent text-white" style="background-color: #58B39B;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3v-1m18-6H5a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2z" />
+                                        </svg>
+                                    </div>
+                                    <h4 class="mt-5 text-xl font-semibold text-gray-900">Private, Ongoing Support Group</h4>
+                                    <p class="mt-2 text-base text-gray-500">
+                                        Join a dedicated private community for continuous feedback, growth strategy sessions, and long-term connections.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide">
+                                <div class="p-6 h-full bg-white rounded-xl shadow-lg transition duration-300">
+                                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-primary-dark text-white">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
+                                        </svg>
+                                    </div>
+                                    <h4 class="mt-5 text-xl font-semibold text-gray-900">Fun Creator Challenges</h4>
+                                    <p class="mt-2 text-base text-gray-500">
+                                        Take part in exciting themed challenges where you’ll create unique videos based on specific prompts or situations — designed to push your creativity and storytelling skills to the next level.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide">
+                                <div class="p-6 h-full bg-white rounded-xl shadow-lg transition duration-300">
+                                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-cta-red text-white">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                                        </svg>
+                                    </div>
+                                    <h4 class="mt-5 text-xl font-semibold text-gray-900">Sightseeing & Local Adventures</h4>
+                                    <p class="mt-2 text-base text-gray-500">
+                                        Experience the beauty of your retreat destination through guided sightseeing, fun group activities, and moments that spark connection and unforgettable memories.
+                                    </p>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 bg-white" id="itinerary">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <h3 class="text-base text-primary-dark font-semibold tracking-wide uppercase">The Formula for Growth</h3>
+                    <p class="mt-2 text-3xl font-extrabold text-gray-900 sm:text-4xl">
+                        Your 3-Day COC Itinerary
+                    </p>
+                    <p class="mt-4 text-lg text-gray-600">
+                        (Example based on our <span class="font-bold text-gray-700">Rishikesh</span> retreat—activities adjust to location, but the results stay the same.)
+                    </p>
+                </div>
+
+                <div class="mt-12 space-y-12">
+                    
+                    <div class="border-l-4 border-accent pl-8 relative">
+                        <div class="absolute -left-3 top-0 h-6 w-6 rounded-full bg-accent flex items-center justify-center text-white font-bold text-sm" style="background-color: #58B39B;">1</div>
+                        <h4 class="text-2xl font-extrabold text-gray-900 mb-2">Day 1: Connection, Content, & Challenge</h4>
+                        <p class="text-gray-700 font-semibold text-lg mb-4">Focus: Breaking the Ice and Collaborative Production</p>
+                        <ul class="space-y-3 text-gray-600 list-disc list-inside">
+                            <li>Arrival & Vibe Check: Check-in, welcome kit, and a casual lunch to meet the cohort.</li>
+                            <li>Vision Boarding: Set the tone and share your niche, potential, and biggest content achievement.</li>
+                            <li>The Location Reel Challenge: Teams dive into their first challenge: a 60-second collaborative reel capturing the location's essence and introducing the "COC" concept.</li>
+                            <li>Bonfire Networking: Themed dinner, followed by a bonfire and fun games (like 'Never Have I Ever') to forge deep, relaxed bonds.</li>
+                        </ul>
+                    </div>
+
+                    
+                    <div class="border-l-4 border-accent pl-8 relative">
+                        <div class="absolute -left-3 top-0 h-6 w-6 rounded-full bg-accent flex items-center justify-center text-white font-bold text-sm" style="background-color: #58B39B;">2</div>
+                        <h4 class="text-2xl font-extrabold text-gray-900 mb-2">Day 2: Skill Mastery & The Viral Strategy</h4>
+                        <p class="text-gray-700 font-semibold text-lg mb-4">Focus: Peer-to-Peer Learning and High-Impact Content</p>
+                        <ul class="space-y-3 text-gray-600 list-disc list-inside">
+                            <li>The Skill-Share Session: Pair up with a creator from a different niche (e.g., editor + writer) to shoot a high-value "How-To" video, forcing hands-on cross-skill collaboration.</li>
+                            <li>Content Production Block: Dedicated time with technical crew support (lighting, angles) to film the collaborative content.</li>
+                            <li>The 100K Views Task: The signature challenge! Teams create a video with a clear strategy for reaching 100,000 views, pushing the limits of their viral knowledge.</li>
+                            <li>Community Feedback Lab: Present and critique all content and viral ideas. Constructive feedback is mandatory—everyone elevates each other.</li>
+                        </ul>
+                    </div>
+                    
+                    
+                    <div class="border-l-4 border-accent pl-8 relative">
+                        <div class="absolute -left-3 top-0 h-6 w-6 rounded-full bg-accent flex items-center justify-center text-white font-bold text-sm" style="background-color: #58B39B;">3</div>
+                        <h4 class="text-2xl font-extrabold text-gray-900 mb-2">Day 3: Showcase, Graduation, & Next Steps</h4>
+                        <p class="text-gray-700 font-semibold text-lg mb-4">Focus: Launching Content and COC Community Onboarding</p>
+                        <ul class="space-y-3 text-gray-600 list-disc list-inside">
+                            <li>The Final Showcase: Present the best-edited final content. The winning team gets a feature on the official COC channel!</li>
+                            <li>Closing Ceremony: Receive your official COC Certificate to add credibility to your portfolio.</li>
+                            <li>The Path Forward: Final speech on community steps, future collaborations, and joining the private COC network.</li>
+                            <li>Group Photo & Departure.</li>
+                        </ul>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+       <section class="py-20 bg-section-light" id="testimonials">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <h3 class="text-base text-primary-dark font-semibold tracking-wide uppercase">Community Trust</h3>
+                    <p class="mt-2 text-3xl font-extrabold text-gray-900 sm:text-4xl">
+                        Real Results From COC Alumni
+                    </p>
+                </div>
+
+                <div class="mt-12 w-full overflow-x-hidden">
+                    <div class="swiper testimonial-swiper">
+                        <div class="swiper-wrapper">
+
+                            <div class="swiper-slide">
+                                <div class="p-6 h-full bg-white rounded-xl shadow-lg border-t-4 border-cta-red">
+                                    <p class="text-lg italic text-gray-700">
+                                        "The Rishikesh retreat was a game-changer. I landed my first major brand deal directly through a contact I made during the strategy session on Day 2. Worth every rupee!"
+                                    </p>
+                                    <div class="mt-4 pt-4 border-t border-gray-100">
+                                        <p class="font-bold text-gray-900">Priya Sharma</p>
+                                        <p class="text-sm text-gray-500">Travel Vlogger, 65K Followers</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide">
+                                <div class="p-6 h-full bg-white rounded-xl shadow-lg border-t-4 border-cta-red">
+                                    <p class="text-lg italic text-gray-700">
+                                        "The collaboration challenge was exactly what I needed. I left with three videos shot and edited with creators outside my niche. My engagement has skyrocketed since."
+                                    </p>
+                                    <div class="mt-4 pt-4 border-t border-gray-100">
+                                        <p class="font-bold text-gray-900">Ahmed Khan</p>
+                                        <p class="text-sm text-gray-500">Tech Reviewer, 98K Followers</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide">
+                                <div class="p-6 h-full bg-white rounded-xl shadow-lg border-t-4 border-cta-red">
+                                    <p class="text-lg italic text-gray-700">
+                                        "I went from feeling alone to having a real growth circle. The community feedback session alone improved my storytelling by 50%. Truly an investment, not an expense."
+                                    </p>
+                                    <div class="mt-4 pt-4 border-t border-gray-100">
+                                        <p class="font-bold text-gray-900">Deepa Menon</p>
+                                        <p class="text-sm text-gray-500">Finance Educator, 42K Followers</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide">
+                                <div class="p-6 h-full bg-white rounded-xl shadow-lg border-t-4 border-cta-red">
+                                    <p class="text-lg italic text-gray-700">
+                                        "COC is more than a retreat; it's a launchpad. The network is insane, and the hands-on challenges are exactly what skill-focused creators need to grow."
+                                    </p>
+                                    <div class="mt-4 pt-4 border-t border-gray-100">
+                                        <p class="font-bold text-gray-900">Abhishek Sood</p>
+                                        <p class="text-sm text-gray-500">Skill Content Creator, 5K Followers</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 bg-white" id="trips">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <h3 class="text-base text-primary-dark font-semibold tracking-wide uppercase">Your Next Growth Chapter</h3>
+                    <p class="mt-2 text-3xl font-extrabold text-gray-900 sm:text-4xl">
+                        Upcoming COC Retreats
+                    </p>
+                </div>
+
+                <div class="mt-12 w-full overflow-x-hidden">
+                    <div class="swiper trips-swiper">
+                        <div class="swiper-wrapper">
+
+                            <div class="swiper-slide">
+                                <div class="bg-white h-full rounded-xl shadow-lg hover:shadow-xl transition duration-300 overflow-hidden border border-gray-100">
+                                    <a href="https://www.youtube.com/watch?v=RISHIKESH-TRIP-VIDEO" target="_blank">
+                                        <img class="h-48 w-full object-cover" src="./img/coc-rishikesh-ghat-group-trip.webp" alt="coc---creators-on-call Rishikesh group trip preview">
+                                    </a>
+                                    <div class="p-6">
+                                        <h4 class="text-xl font-bold text-gray-900">Rishikesh: Himalayan Content Lab</h4>
+                                        <p class="mt-2 text-gray-500 text-sm">3 Days / 2 Nights</p>
+                                        <p class="mt-1 text-gray-500 text-sm">feburary 15-18, 2026</p>
+                                        <div class="mt-4 flex items-center justify-between">
+                                            <span class="text-2xl font-bold text-cta-red">₹22,900</span>
+                                            <a href="#apply" class="px-6 py-2 text-sm font-semibold text-white bg-cta-red rounded-full hover-bg-cta-red-darker transition duration-150">Upcoming</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide">
+                                <div class="bg-white h-full rounded-xl shadow-lg hover:shadow-xl transition duration-300 overflow-hidden border border-gray-100">
+                                    <a href="https://www.youtube.com/watch?v=LONAVLA-TRIP-VIDEO" target="_blank">
+                                        <img class="h-48 w-full object-cover" src="./img/coc-lonavala-group-retreat.webp" alt="coc---creators-on-call Lonavala group trip preview">
+                                    </a>
+                                    <div class="p-6">
+                                        <h4 class="text-xl font-bold text-gray-900">Lonavla: Western Ghats Strategy</h4>
+                                        <p class="mt-2 text-gray-500 text-sm">3 Days / 2 Nights</p>
+                                        <p class="mt-1 text-gray-500 text-sm">May 10-13, 2026</p>
+                                        <div class="mt-4 flex items-center justify-between">
+                                            <span class="text-2xl font-bold text-cta-red">₹17,900</span>
+                                            <a href="#apply" class="px-6 py-2 text-sm font-semibold text-white bg-cta-red rounded-full hover-bg-cta-red-darker transition duration-150">Upcoming</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide">
+                                <div class="bg-white h-full rounded-xl shadow-lg hover:shadow-xl transition duration-300 overflow-hidden border border-gray-100">
+                                    <a href="https://www.youtube.com/watch?v=PONDY-TRIP-VIDEO" target="_blank">
+                                        <img class="h-48 w-full object-cover" src="./img/coc-kasol-snow-peak.webp" alt="coc---creators-on-call coc-kasol-mountains-view group trip preview">
+                                    </a>
+                                    <div class="p-6">
+                                        <h4 class="text-xl font-bold text-gray-900">Kasol: Creator’s Mountain Escape</h4>
+                                        <p class="mt-2 text-gray-500 text-sm">3 Days / 2 Nights</p>
+                                        <p class="mt-1 text-gray-500 text-sm">december 1-3, 2025</p>
+                                        <div class="mt-4 flex items-center justify-between">
+                                            <span class="text-2xl font-bold text-cta-red">₹24,900</span>
+                                            <a href="#apply" class="px-6 py-2 text-sm font-semibold text-white bg-cta-red rounded-full hover-bg-cta-red-darker transition duration-150">Book Now</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide">
+                                <div class="bg-white h-full rounded-xl shadow-lg hover:shadow-xl transition duration-300 overflow-hidden border border-gray-100">
+                                    <a href="#" target="_blank"> <img class="h-48 w-full object-cover" src="./img/coc-ladakh-group-trip.webp" alt="coc---creators-on-call ladakh group trip preview">
+                                    </a>
+                                    <div class="p-6">
+                                        <h4 class="text-xl font-bold text-gray-900">Leh, Ladakh: High-Altitude Content</h4>
+                                        <p class="mt-2 text-gray-500 text-sm">4 Days / 3 Nights</p>
+                                        <p class="mt-1 text-gray-500 text-sm">july 20-23, 2026</p>
+                                        <div class="mt-4 flex items-center justify-between">
+                                            <span class="text-2xl font-bold text-cta-red">₹29,900</span>
+                                            <a href="#apply" class="px-6 py-2 text-sm font-semibold text-white bg-cta-red rounded-full hover-bg-cta-red-darker transition duration-150">Upcoming</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="py-20 bg-white" id="faq">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <h3 class="text-base text-primary-dark font-semibold tracking-wide uppercase">Quick Answers</h3>
+                    <p class="mt-2 text-3xl font-extrabold text-gray-900 sm:text-4xl">
+                        Your Questions, Answered
+                    </p>
+                </div>
+
+                <div class="mt-12 space-y-6">
+                    
+                    <div class="bg-section-light p-6 rounded-xl shadow-md border-l-4 border-cta-red">
+                        <h4 class="text-lg font-bold text-gray-900">Am I eligible for a COC Invite?</h4>
+                        <p class="mt-2 text-gray-700">
+                            COC is generally for micro-creators (under 100K followers) who are serious about monetizing and collaborating. We prioritize commitment and quality content over sheer follower count. If you are actively creating, you should apply!
+                        </p>
+                    </div>
+
+                    <div class="bg-section-light p-6 rounded-xl shadow-md border-l-4 border-cta-red">
+                        <h4 class="text-lg font-bold text-gray-900">What is included in the trip cost?</h4>
+                        <p class="mt-2 text-gray-700">
+                            The cost covers 3 days/2 nights lodging in the retreat villa, all meals, organized activities/challenges, and on-site professional tech support. It does NOT include your travel cost to and from the specified retreat location (e.g., Lonavla train station or Rishikesh airport).
+                        </p>
+                    </div>
+                    
+                    <div class="bg-section-light p-6 rounded-xl shadow-md border-l-4 border-cta-red">
+                        <h4 class="text-lg font-bold text-gray-900">What happens after I submit my invite request?</h4>
+                        <p class="mt-2 text-gray-700">
+                            Our team reviews your profile within 48 hours. If approved, you will receive a direct email with a link to view available trip dates and process your secure booking and payment.
+                        </p>
+                    </div>
+
+                    <div class="bg-section-light p-6 rounded-xl shadow-md border-l-4 border-cta-red">
+                        <h4 class="text-lg font-bold text-gray-900">Do I need to bring my own equipment?</h4>
+                        <p class="mt-2 text-gray-700">
+                            Yes, please bring your primary content capture tool (phone, mirrorless camera, etc.). We provide shared lighting, microphones, and basic collaboration props for the challenges.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 bg-section-light" id="apply">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <h3 class="text-base text-primary-dark font-semibold tracking-wide uppercase">Final Step</h3>
+                    <p class="mt-2 text-3xl font-extrabold text-gray-900 sm:text-4xl">
+                        Apply & Secure Your Slot
+                    </p>
+                    <p class="mt-4 text-lg text-gray-600">
+                        Please provide your details below. Upon submission, you will be redirected to the payment gateway to pay the 30% booking amount to secure your spot.
+                    </p>
+                </div>
+
+                <div id="message-box" class="mt-4 p-4 rounded-lg text-center font-medium opacity-0"></div>
+
+                <form id="invite-form" class="mt-8 space-y-6 bg-white p-8 rounded-xl shadow-2xl">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-700">Full Name</label>
+                        <input type="text" name="name" id="name" required class="mt-1 block w-full border border-gray-300 rounded-lg shadow-sm p-3 focus:ring-primary-dark focus:border-primary-dark">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                        <input type="email" name="email" id="email" required class="mt-1 block w-full border border-gray-300 rounded-lg shadow-sm p-3 focus:ring-primary-dark focus:border-primary-dark">
+                    </div>
+                    <div>
+                        <label for="niche" class="block text-sm font-medium text-gray-700">Content Niche / Topic (e.g., Tech, Travel, Finance)</label>
+                        <input type="text" name="niche" id="niche" required class="mt-1 block w-full border border-gray-300 rounded-lg shadow-sm p-3 focus:ring-primary-dark focus:border-primary-dark">
+                    </div>
+                    <div>
+                        <label for="link" class="block text-sm font-medium text-gray-700">Link to Main Channel/Profile (YouTube, Instagram, etc.)</label>
+                        <input type="url" name="link" id="link" required class="mt-1 block w-full border border-gray-300 rounded-lg shadow-sm p-3 focus:ring-primary-dark focus:border-primary-dark">
+                    </div>
+                    
+                    <button type="submit" id="submit-button" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-full shadow-md text-base font-medium text-white bg-cta-red hover-bg-cta-red-darker focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-cta-red transition duration-150">
+                        Submit & Go To Payment
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-primary-dark" id="contact">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <p class="text-lg text-gray-300">Ready to join the ecosystem?</p>
+                <a href="#apply" class="mt-3 inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-full shadow-sm text-white bg-cta-red hover-bg-cta-red-darker transition duration-150">
+                    Book Your Slot Today
+                </a>
+            </div>
+            <div class="mt-8 border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-sm text-gray-400">&copy; 2025 COC – Creators On Call. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-150">Privacy</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-150">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, addDoc, collection, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Set log level to Debug to see messages in the console
+        setLogLevel('Debug');
+        
+        // ====================================================================
+        // FIREBASE CONFIGURATION
+        // ====================================================================
+        const YOUR_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyDIdKqdozxrHIvXRot6iUErDMDBjnZRlqA",
+            authDomain: "coc---creators-on-call.firebaseapp.com",
+            projectId: "coc---creators-on-call",
+            storageBucket: "coc---creators-on-call.firebasestorage.app",
+            messagingSenderId: "827431124701",
+            appId: "1:827431124701:web:d9d84b7a84b135f5c06534",
+            measurementId: "G-399GHPTK18"
+        };
+        
+        // ====================================================================
+        // RAZORPAY REDIRECT LINK
+        // ====================================================================
+        const RAZORPAY_PAYMENT_LINK = "https://example.com/payment-is-complete"; 
+        
+        // ... (The rest of your Firebase form logic remains exactly the same) ...
+        const appId = typeof __app_id !== 'undefined' ? __app_id : YOUR_FIREBASE_CONFIG.projectId || 'coc-default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : YOUR_FIREBASE_CONFIG;
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let db = null;
+        let auth = null;
+        let userId = null;
+
+        const form = document.getElementById('invite-form');
+        const submitButton = document.getElementById('submit-button');
+        const messageBox = document.getElementById('message-box');
+
+        const showMessage = (message, isSuccess) => {
+            messageBox.textContent = message;
+            messageBox.className = 'mt-4 p-4 rounded-lg text-center font-medium transition duration-300 opacity-100';
+            
+            if (isSuccess) {
+                messageBox.classList.add('bg-green-100', 'text-green-800');
+            } else {
+                messageBox.classList.add('bg-red-100', 'text-red-800');
+            }
+
+            setTimeout(() => {
+                messageBox.classList.remove('opacity-100');
+                messageBox.classList.add('opacity-0');
+            }, 5000);
+        };
+
+        async function initializeFirebase() {
+            try {
+                if (YOUR_FIREBASE_CONFIG.apiKey === "YOUR_API_KEY") {
+                     throw new Error("Missing Firebase API Key");
+                }
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+                
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        userId = user.uid;
+                        showMessage("Database connection ready. You can submit your application.", true);
+                    } else {
+                        userId = null;
+                        showMessage("Authentication failed. Anonymous Auth must be enabled.", false);
+                    }
+                });
+            } catch (error) {
+                console.error("Error during Firebase initialization:", error);
+                showMessage(`Initialization failed. Check Console and Network.`, false);
+            }
+        }
+
+        async function handleFormSubmit(event) {
+            event.preventDefault();
+            if (!db || !userId) {
+                showMessage("Database not ready. Please wait or check connection settings.", false);
+                return;
+            }
+            if (RAZORPAY_PAYMENT_LINK === "https://rzp.io/l/YOUR-RAZORPAY-PAYMENT-LINK-HERE" || RAZORPAY_PAYMENT_LINK === "https://example.com/payment-successful-redirect") {
+                 showMessage("Form submitted successfully! Using TEMPORARY redirect link.", true);
+            } else {
+                 showMessage("Form submitted successfully! Redirecting to payment...", true);
+            }
+            submitButton.disabled = true;
+            submitButton.textContent = 'Submitting...';
+            submitButton.classList.add('opacity-75');
+
+            const data = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                niche: document.getElementById('niche').value,
+                link: document.getElementById('link').value,
+                appliedAt: new Date().toISOString(),
+                status: 'Payment Pending', 
+                applicantUserId: userId 
+            };
+            const collectionPath = `/artifacts/${appId}/public/data/coc_invites`;
+
+            try {
+                const docRef = await addDoc(collection(db, collectionPath), data);
+                console.log("Application submitted with ID: ", docRef.id);
+                setTimeout(() => {
+                    window.location.href = RAZORPAY_PAYMENT_LINK;
+                }, 1000); 
+            } catch (e) {
+                console.error("Error adding document (Security Rules Failure): ", e);
+                showMessage(`Submission failed. Check Firestore Security Rules and Network.`, false);
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = 'Submit & Go To Payment';
+                submitButton.classList.remove('opacity-75');
+            }
+        }
+
+        if (form) {
+            form.addEventListener('submit', handleFormSubmit);
+        }
+
+        initializeFirebase();
+
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    
+    <script>
+      // Wait for the DOM to be ready before running any slider code
+      document.addEventListener('DOMContentLoaded', function() {
+        
+        // --- HERO SLIDESHOW LOGIC ---
+        const slides = [
+            './img/coc-kasol-mountains-view.webp',
+            './img/creators-on-call-kasol-valley.webp',
+            './img/coc-retreat-kasol-landscape.webp',
+            './img/coc-kasol-parvati-valley.webp', /* <-- FIXED TYPO HERE */
+            './img/creators-on-call-kasol-retreat.webp'
+        ];
+        let currentSlide = 0;
+        const slideshowContainer = document.getElementById('hero-slideshow');
+
+        function initializeSlideshow() {
+            if (!slideshowContainer) {
+                console.error('Hero slideshow container not found!');
+                return;
+            }
+            slides.forEach((url, index) => {
+                const slideDiv = document.createElement('div');
+                slideDiv.className = 'slide';
+                slideDiv.style.backgroundImage = `url('${url}')`;
+                if (index === 0) {
+                    slideDiv.classList.add('active');
+                }
+                slideshowContainer.appendChild(slideDiv);
+            });
+            setInterval(nextSlide, 5000);
+        }
+
+        function nextSlide() {
+            if (!slideshowContainer) return; 
+            const current = slideshowContainer.querySelector('.slide.active');
+            if (current) current.classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            if (slideshowContainer.children[currentSlide]) {
+                slideshowContainer.children[currentSlide].classList.add('active');
+            }
+        }
+        initializeSlideshow();
+
+        
+        // --- SWIPER.JS LOGIC (FOR ALL 3 CAROUSELS) ---
+
+        // 1. Feature Carousel
+        const swiperFeatures = new Swiper('.feature-swiper', {
+            slidesPerView: 1, 
+            spaceBetween: 20, 
+            breakpoints: {
+              640: { slidesPerView: 2, spaceBetween: 20 },
+              1024: { slidesPerView: 3, spaceBetween: 30 }
+            },
+            loop: true, 
+            centeredSlides: true,
+            autoplay: {
+              delay: 1000, 
+              disableOnInteraction: false,
+              pauseOnMouseEnter: true,
+            },
+            speed: 1000,
+        });
+
+        // 2. Testimonial Carousel (NEW)
+        const swiperTestimonials = new Swiper('.testimonial-swiper', {
+            slidesPerView: 1, 
+            spaceBetween: 20, 
+            breakpoints: {
+              640: { slidesPerView: 2, spaceBetween: 20 },
+              1024: { slidesPerView: 3, spaceBetween: 30 }
+            },
+            loop: true, 
+            autoplay: {
+              delay: 1000, // Slightly different delay so they don't all move at once
+              disableOnInteraction: false,
+              pauseOnMouseEnter: true,
+            },
+            speed: 1000,
+        });
+
+        // 3. Trips Carousel (NEW)
+        const swiperTrips = new Swiper('.trips-swiper', {
+            slidesPerView: 1, 
+            spaceBetween: 20, 
+            breakpoints: {
+              640: { slidesPerView: 2, spaceBetween: 20 },
+              1024: { slidesPerView: 3, spaceBetween: 30 }
+            },
+            loop: true, 
+            
+            autoplay: {
+              delay: 1000, // Slightly different delay
+              disableOnInteraction: false,
+              pauseOnMouseEnter: true,
+            },
+            speed: 1000,
+        });
+
+      });
+    </script>
+</body>
+</html>
